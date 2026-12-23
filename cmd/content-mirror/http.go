@@ -38,6 +38,9 @@ name = {{ .RepoID }}
 baseurl = {{ .URL }}
 enabled = 1
 gpgcheck = 0
+{{- if .IPResolve }}
+ip_resolve = {{ .IPResolve }}
+{{- end }}
 `
 
 // ConfigAccessor returns the last valid configuration.
