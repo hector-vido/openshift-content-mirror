@@ -38,4 +38,5 @@ type RepoProxy struct {
 	CertificatePath   string
 	KeyPath           string
 	AuthHeader        string
+	IPResolve         string
 }

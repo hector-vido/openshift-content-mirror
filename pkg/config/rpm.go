@@ -20,6 +20,7 @@ type RPMRepositorySection struct {
 	SSLVerify     bool   `ini:"sslverify"`
 	SSLClientKey  string `ini:"sslclientkey"`
 	SSLClientCert string `ini:"sslclientcert"`
+	IPResolve     string `ini:"ip_resolve"`
 }
 
 func getUsernamePassword(section *ini.Section) (string, error) {
@@ -129,9 +130,10 @@ func LoadRPMRepoUpstreams(iniFile string) ([]Upstream, []RepoProxy, error) {
 		}
 
 		repoProxy := RepoProxy{
-			RepoID:   repo.ID,
-			URL:      proxyPassURL.String(),
-			Upstream: hosts[0],
+			RepoID:    repo.ID,
+			URL:       proxyPassURL.String(),
+			Upstream:  hosts[0],
+			IPResolve: repo.IPResolve,
 		}
 
 		if len(repo.SSLClientCert) > 0 {
